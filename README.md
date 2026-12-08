@@ -1,2 +1,44 @@
-# SAP-MM-Procurement-Analytics
-End-to-end SAP MM procurement and inventory analytics using SQL Server and Power BI.
+**SAP MM Procurement & Inventory Analytics**
+
+## Project Overview
+
+An end-to-end procurement and inventory analytics project using SAP MM–structured synthetic data, SQL Server and Power BI.
+
+The project focuses on transforming transactional procurement data into actionable business insights to support procurement decision-making, supplier management and inventory optimisation.
+
+## Business Objectives
+- Analyse procurement spend across suppliers.
+- Identify monthly and annual spend trends.
+- Evaluate year-on-year spend changes.
+- Segment suppliers based on procurement spend.
+- Assess supplier spend concentration.
+- Analyse inventory movements and material shortages (planned).
+
+## Tools and Technologies
+- SAP MM–structured datasets
+- Microsoft SQL Server
+- SQL Server Management Studio (SSMS)
+- Microsoft Power BI
+- GitHub
+
+## SQL Analysis Completed
+- Purchase Order Analysis
+- Supplier Spend Analysis
+- Procurement Spend Trends
+- Supplier Category Spend
+- Supplier Spend Concentration Analysis
+
+## Key Business Insights
+- Total procurement spend: 144.12 million.
+- Total purchase orders: 1,588.
+- Total suppliers: 11.
+- Top three suppliers account for 44.74% of total procurement spend.
+- Medium-spend suppliers contribute 61.24% of overall procurement spend.
+- Annual procurement spend decreased by 1.61% in 2024 and increased by 1.40% in 2025.
+
+## Project Status
+Work in progress — procurement analytics completed to date, with further procurement and inventory analysis, Power BI dashboard development and documentation planned.
+
+## Dataset
+Synthetic SAP MM–structured data covering procurement transactions, material master records, inventory movements and material shortages.
+Dataset source attribution and licence verification are pending.
