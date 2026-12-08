@@ -27,6 +27,7 @@ The project focuses on transforming transactional procurement data into actionab
 - Procurement Spend Trends
 - Supplier Category Spend
 - Supplier Spend Concentration Analysis
+- Supplier Lead Time Analysis
 
 ## Key Business Insights
 - Total procurement spend: 144.12 million.
@@ -35,6 +36,10 @@ The project focuses on transforming transactional procurement data into actionab
 - Top three suppliers account for 44.74% of total procurement spend.
 - Medium-spend suppliers contribute 61.24% of overall procurement spend.
 - Annual procurement spend decreased by 1.61% in 2024 and increased by 1.40% in 2025.
+- Analysed lead times across 1,588 goods receipt records.
+- Supplier V1009 has an average lead time of 31.10 days.
+- Supplier V1007, the highest-spend supplier, has an average lead time of 25.73 days.
+- No negative lead-time records were identified.
 
 ## Project Status
 Work in progress — procurement analytics completed to date, with further procurement and inventory analysis, Power BI dashboard development and documentation planned.
