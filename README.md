@@ -40,6 +40,9 @@ The project focuses on transforming transactional procurement data into actionab
 - Supplier V1009 has an average lead time of 31.10 days.
 - Supplier V1007, the highest-spend supplier, has an average lead time of 25.73 days.
 - No negative lead-time records were identified.
+- Analysed 41,656 material movement records across 39 material-plant combinations.
+- Identified no negative net movements over the analysis period.
+- Material 100009 recorded consumption-to-receipt ratios above 98% at both plants, warranting further shortage analysis.
 
 ## Project Status
 Work in progress — procurement analytics completed to date, with further procurement and inventory analysis, Power BI dashboard development and documentation planned.
