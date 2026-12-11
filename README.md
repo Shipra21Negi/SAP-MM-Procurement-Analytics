@@ -30,6 +30,7 @@ The project focuses on transforming transactional procurement data into actionab
 - Supplier Lead Time Analysis
 - Inventory and Material Movement Analysis
 - Material Shortage and Demand Fulfilment Analysis
+- Material Risk and Inventory Planning Analysis
 
 ## Key Business Insights
 - Total procurement spend: 144.12 million.
