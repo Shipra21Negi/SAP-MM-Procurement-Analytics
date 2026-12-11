@@ -43,6 +43,10 @@ The project focuses on transforming transactional procurement data into actionab
 - Analysed 41,656 material movement records across 39 material-plant combinations.
 - Identified no negative net movements over the analysis period.
 - Material 100009 recorded consumption-to-receipt ratios above 98% at both plants, warranting further shortage analysis.
+- Analysed 2,918 recorded shortage events affecting 38 of 39 material-plant combinations.
+- Identified an estimated shortfall value of 11.34 million.
+- Material 100009 accounts for 31.52% of total estimated shortfall value across both plants.
+- Identified material shortage priorities using quantity, event frequency, demand fulfilment and estimated value.
 
 ## Project Status
 Work in progress — procurement analytics completed to date, with further procurement and inventory analysis, Power BI dashboard development and documentation planned.
