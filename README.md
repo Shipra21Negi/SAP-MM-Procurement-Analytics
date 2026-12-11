@@ -28,6 +28,8 @@ The project focuses on transforming transactional procurement data into actionab
 - Supplier Category Spend
 - Supplier Spend Concentration Analysis
 - Supplier Lead Time Analysis
+- Inventory and Material Movement Analysis
+- Material Shortage and Demand Fulfilment Analysis
 
 ## Key Business Insights
 - Total procurement spend: 144.12 million.
