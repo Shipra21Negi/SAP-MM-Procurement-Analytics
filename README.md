@@ -50,9 +50,14 @@ The project focuses on transforming transactional procurement data into actionab
 - Identified an estimated shortfall value of 11.34 million.
 - Material 100009 accounts for 31.52% of total estimated shortfall value across both plants.
 - Identified material shortage priorities using quantity, event frequency, demand fulfilment and estimated value.
+- The top five material-plant combinations account for 57.92% of estimated shortage value.
+- Material 100009 contributes 31.52% of estimated shortage value across both plants.
+- Material 100016 at P002 has the highest positive lead time variance of 2.54 days.
+- Consolidated inventory, shortage and planning KPIs enable material-level replenishment risk assessment.
 
 ## Project Status
-Work in progress — procurement analytics completed to date, with further procurement and inventory analysis, Power BI dashboard development and documentation planned.
+Standalone analytical SQL phase completed. SQL reporting views, Power BI data modelling, dashboard development and final project
+documentation are the next milestones.
 
 ## Dataset
 Synthetic SAP MM–structured data covering procurement transactions, material master records, inventory movements and material shortages.
