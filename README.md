@@ -55,9 +55,21 @@ The project focuses on transforming transactional procurement data into actionab
 - Material 100016 at P002 has the highest positive lead time variance of 2.54 days.
 - Consolidated inventory, shortage and planning KPIs enable material-level replenishment risk assessment.
 
+## SQL Reporting Layer
+- Developed four reusable SQL reporting views to support dynamic Power BI reporting:
+- Procurement Transactions View
+- Supplier Lead Time View
+- Inventory Movement View
+- Material Shortage View
+The views retain transaction-level granularity to enable analysis across suppliers, materials, plants and time periods.
+Core reporting KPIs were reconciled against the original SQL analytical results.
+
 ## Project Status
-Standalone analytical SQL phase completed. SQL reporting views, Power BI data modelling, dashboard development and final project
-documentation are the next milestones.
+- Data preparation and validation: Completed
+- SQL procurement and inventory analysis: Completed
+- SQL reporting views: Completed
+- Power BI data modelling: Next stage
+- DAX measures and dashboard development: Planned
 
 ## Dataset
 Synthetic SAP MM–structured data covering procurement transactions, material master records, inventory movements and material shortages.
