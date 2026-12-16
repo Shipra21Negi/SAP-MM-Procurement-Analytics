@@ -1,0 +1,124 @@
+// ==================================================
+// PROJECT: SAP MM Procurement and Inventory Analytics
+// PURPOSE: Power BI Data Model Validation
+// ==================================================
+
+// SECTION 1: MATERIAL-PLANT KEY VALIDATION
+// Expected result: Zero rows for each query
+
+EVALUATE
+EXCEPT(
+    DISTINCT(Fact_Procurement[MaterialPlant_Key]),
+    DISTINCT(Dim_MaterialPlant[MaterialPlant_Key])
+)
+
+EVALUATE
+EXCEPT(
+    DISTINCT(Fact_LeadTime[MaterialPlant_Key]),
+    DISTINCT(Dim_MaterialPlant[MaterialPlant_Key])
+)
+
+EVALUATE
+EXCEPT(
+    DISTINCT(Fact_Inventory[MaterialPlant_Key]),
+    DISTINCT(Dim_MaterialPlant[MaterialPlant_Key])
+)
+
+EVALUATE
+EXCEPT(
+    DISTINCT(Fact_Shortage[MaterialPlant_Key]),
+    DISTINCT(Dim_MaterialPlant[MaterialPlant_Key])
+)
+
+
+// SECTION 2: SUPPLIER KEY VALIDATION
+// Expected result: Zero rows
+
+EVALUATE
+EXCEPT(
+    DISTINCT(Fact_Procurement[LIFNR]),
+    DISTINCT(Dim_Supplier[LIFNR])
+)
+
+EVALUATE
+EXCEPT(
+    DISTINCT(Fact_LeadTime[LIFNR]),
+    DISTINCT(Dim_Supplier[LIFNR])
+)
+
+
+// SECTION 3: DATE KEY VALIDATION
+// Expected result: Zero rows
+
+EVALUATE
+EXCEPT(
+    DISTINCT(Fact_Procurement[PO_Date]),
+    DISTINCT(Dim_Date[Date])
+)
+
+EVALUATE
+EXCEPT(
+    DISTINCT(Fact_LeadTime[PO_Date]),
+    DISTINCT(Dim_Date[Date])
+)
+
+EVALUATE
+EXCEPT(
+    DISTINCT(Fact_LeadTime[GR_Date]),
+    DISTINCT(Dim_Date[Date])
+)
+
+EVALUATE
+EXCEPT(
+    DISTINCT(Fact_Inventory[Movement_Date]),
+    DISTINCT(Dim_Date[Date])
+)
+
+EVALUATE
+EXCEPT(
+    DISTINCT(Fact_Shortage[Shortage_Date]),
+    DISTINCT(Dim_Date[Date])
+)
+
+
+// SECTION 4: SQL-TO-POWER BI KPI RECONCILIATION
+
+EVALUATE
+ROW(
+    "Total Spend", SUM(Fact_Procurement[NETWR]),
+    "Total PO Count", DISTINCTCOUNT(Fact_Procurement[EBELN]),
+    "Total GR", SUM(Fact_Inventory[GR_Quantity]),
+    "Total GI", SUM(Fact_Inventory[GI_Quantity]),
+    "Net Movement", SUM(Fact_Inventory[Net_Movement]),
+    "Shortfall Quantity", SUM(Fact_Shortage[shortfall_qty]),
+    "Shortage Events", COUNTROWS(Fact_Shortage),
+    "Shortage Value", SUM(Fact_Shortage[Estimated_Shortage_Value])
+)
+
+
+// ==================================================
+// VALIDATION RESULTS
+// ==================================================
+// All 11 relationship key checks passed.
+// All 12 filter behaviour checks passed.
+// All 3 monetary precision checks passed in SQL.
+// All 8 KPI reconciliation checks passed.
+//
+// SQL Benchmark Results:
+// Total Spend: 144117284.42
+// Total PO Count: 1588
+// Total GR: 1496015
+// Total GI: 1328997
+// Net Movement: 167018
+// Shortfall Quantity: 99173
+// Shortage Events: 2918
+// Shortage Value: 11339095.75
+//
+// BUSINESS AND MODEL LIMITATIONS:
+// Supplier filters apply to Procurement and LeadTime.
+// Inventory and Shortage are analysed by Material-Plant.
+// Lead time is based on PO-to-GR posting dates.
+// Net movement does not represent closing inventory.
+// Shortage value is an estimate, not actual financial loss.
+// Aggregated quantities are for technical reconciliation.
+// ==================================================
