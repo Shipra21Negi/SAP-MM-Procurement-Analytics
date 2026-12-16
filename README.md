@@ -64,6 +64,31 @@ The project focuses on transforming transactional procurement data into actionab
 The views retain transaction-level granularity to enable analysis across suppliers, materials, plants and time periods.
 Core reporting KPIs were reconciled against the original SQL analytical results.
 
+## Power BI Data Preparation
+- Connected Power BI Desktop to SQL Server using Import mode.
+- Imported four SQL reporting views and one material planning table.
+- Validated data types across 42 columns.
+- Performed data profiling across the entire dataset using Power Query.
+- Completed row count reconciliation between SQL Server and Power BI for all five imported tables (47,789 records).
+- Saved the initial Power BI project file locally.
+  
+## Power BI Data Modelling and Validation
+- Developed a fact constellation model with four fact tables and three shared dimension tables.
+- Created composite Material-Plant keys to establish accurate relationships across procurement, inventory and shortage data.
+- Created Supplier and Date dimensions to support dynamic filtering and time-based analysis.
+- Configured one-to-many relationships with single-direction filtering.
+- Established active and inactive date relationships to support purchase order and goods receipt date analysis.
+- Validated the data model through comprehensive source-to-report reconciliation.
+
+## Validation Results
+| Validation Check | Result | 
+| Relationship key coverage | 11/11 passed |
+| Filter behaviour | 12/12 passed |
+| Monetary precision | 3/3 passed |
+| SQL-to-Power BI KPI reconciliation | 8/8 passed |
+
+**Current Project Status:** SQL analytics, Power BI data preparation, data modelling and model validation completed. DAX business KPI development is the next phase.
+
 ## Project Status
 - Data preparation and validation: Completed
 - SQL procurement and inventory analysis: Completed
