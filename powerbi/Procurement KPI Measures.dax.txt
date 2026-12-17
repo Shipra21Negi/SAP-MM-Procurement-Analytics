@@ -1,0 +1,38 @@
+// Day 14 - Procurement KPI Measures
+// SAP MM Procurement and Inventory Analytics
+
+// 1. Total Procurement Spend
+// Home Table: Fact_Procurement
+
+Total Spend =
+SUM(Fact_Procurement[NETWR])
+
+// 2. Total Unique Purchase Orders
+// Home Table: Fact_Procurement
+
+Total PO Count =
+DISTINCTCOUNTNOBLANK(Fact_Procurement[EBELN])
+
+// 3. Total Suppliers with Purchase Transactions
+// Home Table: Fact_Procurement
+
+Total Supplier Count =
+DISTINCTCOUNTNOBLANK(Fact_Procurement[LIFNR])
+
+// 4. Average Purchase Order Value
+// Home Table: Fact_Procurement
+
+Average PO Value =
+DIVIDE([Total Spend], [Total PO Count])
+
+// 5. Average Actual Lead Time in Days
+// Home Table: Fact_LeadTime
+
+Average Actual Lead Time =
+AVERAGE(Fact_LeadTime[Actual_Lead_Time])
+
+// 6. Average Purchase Orders per Supplier
+// Home Table: Fact_Procurement
+
+Average POs per Supplier =
+DIVIDE([Total PO Count], [Total Supplier Count])
