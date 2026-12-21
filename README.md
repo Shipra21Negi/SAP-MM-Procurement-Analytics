@@ -79,6 +79,38 @@ Core reporting KPIs were reconciled against the original SQL analytical results.
 - Configured one-to-many relationships with single-direction filtering.
 - Established active and inactive date relationships to support purchase order and goods receipt date analysis.
 - Validated the data model through comprehensive source-to-report reconciliation.
+- ## Power BI DAX Measures and Procurement Analytics
+
+Developed 13 core and advanced DAX measures to support dynamic procurement and supplier performance analysis.
+
+### Core Procurement KPIs
+- Total procurement spend
+- Total purchase order count
+- Total supplier count
+- Average purchase order value
+- Average purchase orders per supplier
+- Average actual supplier lead time
+
+### Advanced Procurement Analytics
+- Dynamic supplier spend contribution
+- Previous year spend and year-over-year growth
+- Top 3 supplier spend and concentration analysis
+- Lead time analysis using purchase order and goods receipt dates
+- Dynamic calculations using filter context and measure branching
+
+### Key Findings
+- Total procurement spend: 144.12 million
+- Total purchase orders: 1,588
+- Total suppliers: 11
+- Top 3 supplier spend: 64.48 million
+- Top 3 supplier concentration: 44.74%
+- Average actual lead time: 21.83 days
+- Average lead time for goods receipts recorded in 2026: 25.42 days
+
+### DAX Functions Applied
+`SUM`, `AVERAGE`, `DISTINCTCOUNTNOBLANK`, `DIVIDE`, `CALCULATE`, `ALL`, `REMOVEFILTERS`, `SAMEPERIODLASTYEAR`, `IF`, `ISBLANK`, `BLANK`, `TOPN`, `SUMX`, `USERELATIONSHIP`.
+
+The measures support dynamic analysis across year, plant and supplier filters, according to their defined business logic.
 
 ## Validation Results
 | Validation Check | Result | 
