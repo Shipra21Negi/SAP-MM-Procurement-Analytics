@@ -1,0 +1,61 @@
+// ADVANCED PROCUREMENT DAX MEASURES
+
+// 1. Spend across all suppliers
+Spend All Suppliers =
+CALCULATE(
+    [Total Spend],
+    REMOVEFILTERS(Dim_Supplier[LIFNR])
+)
+
+// 2. Supplier spend contribution
+Supplier Spend Contribution % =
+DIVIDE(
+    [Total Spend],
+    [Spend All Suppliers]
+)
+
+// 3. Previous year spend
+Previous Year Spend =
+CALCULATE(
+    [Total Spend],
+    SAMEPERIODLASTYEAR(Dim_Date[Date])
+)
+
+// 4. Year-over-year spend growth
+YoY Spend Growth % =
+IF(
+    ISBLANK([Total Spend]),
+    BLANK(),
+    DIVIDE(
+        [Total Spend] - [Previous Year Spend],
+        [Previous Year Spend]
+    )
+)
+
+// 5. Top 3 supplier spend
+Top 3 Supplier Spend =
+SUMX(
+    TOPN(
+        3,
+        ALL(Dim_Supplier[LIFNR]),
+        [Total Spend], DESC
+    ),
+    [Total Spend]
+)
+
+// 6. Top 3 supplier concentration
+Top 3 Supplier Concentration % =
+DIVIDE(
+    [Top 3 Supplier Spend],
+    [Spend All Suppliers]
+)
+
+// 7. Average lead time by receipt date
+Average Lead Time by GR Date =
+CALCULATE(
+    [Average Actual Lead Time],
+    USERELATIONSHIP(
+        Fact_LeadTime[GR_Date],
+        Dim_Date[Date]
+    )
+)
