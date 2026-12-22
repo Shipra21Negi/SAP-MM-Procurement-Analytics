@@ -1,0 +1,111 @@
+
+// =====================================================
+// SAP MM Procurement and Inventory Analytics
+// Day 16 - Inventory and Material Risk DAX Measures
+// =====================================================
+
+// SECTION 1: INVENTORY MOVEMENT ANALYSIS
+// Home Table: Fact_Inventory
+
+Total GR Quantity =
+SUM(Fact_Inventory[GR_Quantity])
+
+
+Total GI Quantity =
+SUM(Fact_Inventory[GI_Quantity])
+
+
+Net Inventory Movement =
+[Total GR Quantity] - [Total GI Quantity]
+
+
+// SECTION 2: MATERIAL SHORTAGE ANALYSIS
+// Home Table: Fact_Shortage
+
+Total Shortfall Quantity =
+SUM(Fact_Shortage[shortfall_qty])
+
+
+Total Shortage Events =
+COUNTROWS(Fact_Shortage)
+
+
+Total Estimated Shortage Value =
+SUM(Fact_Shortage[Estimated_Shortage_Value])
+
+
+// SECTION 3: DEMAND FULFILMENT ANALYSIS
+// Home Table: Fact_Shortage
+
+Total Demand Quantity =
+SUM(Fact_Shortage[demand_qty])
+
+
+Total Issued Quantity =
+SUM(Fact_Shortage[issued_qty])
+
+
+Demand Fulfilment % =
+DIVIDE(
+    [Total Issued Quantity],
+    [Total Demand Quantity]
+)
+
+
+Shortage % =
+DIVIDE(
+    [Total Shortfall Quantity],
+    [Total Demand Quantity]
+)
+
+
+// SECTION 4: MATERIAL PLANNING ANALYSIS
+// Home Table: Dim_MaterialPlant
+
+Average Planned Lead Time =
+AVERAGE(Dim_MaterialPlant[lead_time_days])
+
+
+Lead Time Demand =
+SUMX(
+    Dim_MaterialPlant,
+    Dim_MaterialPlant[base_daily_consumption] *
+    Dim_MaterialPlant[lead_time_days]
+)
+
+
+// SECTION 5: LEAD TIME VARIANCE
+// Home Table: Fact_LeadTime
+
+Lead Time Variance =
+IF(
+    ISBLANK([Average Actual Lead Time]),
+    BLANK(),
+    [Average Actual Lead Time] -
+    [Average Planned Lead Time]
+)
+
+
+// =====================================================
+// ANALYTICAL CONSIDERATIONS
+// =====================================================
+
+// Net inventory movement does not represent closing stock.
+
+// Shortage value represents estimated material exposure,
+// not actual financial loss.
+
+// Demand fulfilment and shortage percentages are based
+// only on recorded shortage events.
+
+// Lead time demand uses static baseline planning parameters
+// and excludes safety stock.
+
+// Lead time variance should be interpreted at the
+// material-plant level.
+
+// Quantities across different materials may have
+// different units of measure.
+
+// Total rows are disabled in the material risk table
+// to avoid misleading aggregate interpretations.
