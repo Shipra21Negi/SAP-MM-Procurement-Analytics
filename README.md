@@ -79,9 +79,54 @@ Core reporting KPIs were reconciled against the original SQL analytical results.
 - Configured one-to-many relationships with single-direction filtering.
 - Established active and inactive date relationships to support purchase order and goods receipt date analysis.
 - Validated the data model through comprehensive source-to-report reconciliation.
-- ## Power BI DAX Measures and Procurement Analytics
+  
+## Power BI Inventory and Material Risk Analytics
 
-Developed 13 core and advanced DAX measures to support dynamic procurement and supplier performance analysis.
+Developed 13 additional DAX measures to support inventory movement analysis, material shortage assessment, demand fulfilment and material planning.
+
+### Analytical Coverage
+
+- Goods receipts, goods issues and net inventory movement
+- Material shortage quantity, events and estimated shortage value
+- Demand fulfilment and shortage percentages
+- Planned versus actual replenishment lead time
+- Lead time variance with blank-value handling
+- Baseline lead time demand
+- Consolidated material–plant risk and planning analysis
+
+### Key Findings
+
+| KPI | Result |
+|---|---:|
+| Total Goods Receipt Quantity | 1,496,015 |
+| Total Goods Issue Quantity | 1,328,997 |
+| Net Inventory Movement | 167,018 |
+| Total Shortfall Quantity | 99,173 |
+| Total Shortage Events | 2,918 |
+| Estimated Shortage Value | 11,339,095.75 |
+| Demand Fulfilment during Shortage Events | 4.98% |
+| Unfulfilled Demand during Shortage Events | 95.02% |
+
+Material 100009 accounts for approximately 31.52% of the total estimated shortage value across both plants, making it a priority for further material planning and replenishment investigation.
+
+Positive aggregate net inventory movement alongside recorded shortages highlights the importance of replenishment timing and material availability.
+
+### DAX Concepts Applied
+
+SUM, COUNTROWS, DIVIDE, AVERAGE, SUMX, IF, ISBLANK, BLANK, row context, filter context and measure branching.
+
+### Validation and Analytical Limitations
+
+- Reconciled inventory movement and shortage KPIs against SQL results.
+- Validated selected material–plant lead time and planning calculations.
+- Shortage value represents estimated exposure rather than actual financial loss.
+- Demand fulfilment metrics cover recorded shortage events only.
+- Lead time demand excludes safety stock and uses static baseline parameters.
+- Aggregate material quantities require consideration of units of measure.
+
+### Project Status
+
+SQL analytics, Power BI data modelling and all 26 core and advanced DAX measures have been implemented. Dashboard development and final project validation are the next milestones.
 
 ### Core Procurement KPIs
 - Total procurement spend
