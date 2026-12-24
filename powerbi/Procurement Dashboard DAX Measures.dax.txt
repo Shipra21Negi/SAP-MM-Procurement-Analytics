@@ -1,0 +1,39 @@
+// Latest procurement date
+Latest PO Date =
+MAX(Fact_Procurement[PO_Date])
+
+// Latest procurement year
+Latest PO Year =
+IF(
+    ISBLANK([Latest PO Date]),
+    BLANK(),
+    YEAR([Latest PO Date])
+)
+
+// Dynamic annual YoY growth
+Dashboard YoY Spend Growth % =
+VAR ReportingYear = [Latest PO Year]
+RETURN
+    IF(
+        ISBLANK(ReportingYear),
+        BLANK(),
+        CALCULATE(
+            [YoY Spend Growth %],
+            REMOVEFILTERS(Dim_Date),
+            Dim_Date[Year] = ReportingYear
+        )
+    )
+
+// Dynamic comparison title
+YoY Comparison Label =
+VAR ReportingYear = [Latest PO Year]
+RETURN
+    IF(
+        ISBLANK(ReportingYear),
+        "YoY Growth | No PO data",
+        "YoY Growth (" &
+        FORMAT(ReportingYear, "0") &
+        " vs " &
+        FORMAT(ReportingYear - 1, "0") &
+        ")"
+    )
