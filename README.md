@@ -164,7 +164,40 @@ The measures support dynamic analysis across year, plant and supplier filters, a
 | Monetary precision | 3/3 passed |
 | SQL-to-Power BI KPI reconciliation | 8/8 passed |
 
-**Current Project Status:** SQL analytics, Power BI data preparation, data modelling and model validation completed. DAX business KPI development is the next phase.
+## Power BI – Procurement and Supplier Analytics Dashboard
+
+Developed an interactive procurement dashboard using SQL reporting views, a dimensional data model and reusable DAX measures.
+
+### Dashboard Features
+
+- Five executive KPIs: Total Spend, PO Count, Supplier Count, Annual YoY Spend Growth and Top 3 Supplier Spend Share.
+- Dynamic annual YoY calculation and comparison title.
+- Interactive Year, Plant and Supplier slicers.
+- Monthly procurement spend trends and annual spend comparison.
+- Dynamic Top 5 supplier ranking by spend.
+- Supplier performance table with spend, PO count, spend contribution and average actual lead time.
+- Conditional formatting using data bars.
+
+### Key Business Findings
+
+- Total procurement spend: 144.12M across 1,588 purchase orders and 11 suppliers.
+- Annual spend remained relatively stable between 2023 and 2025.
+- Procurement spend increased by 1.40% in 2025 following a 1.61% decline in 2024.
+- The top three suppliers account for 44.74% of overall spend.
+- The top five suppliers account for 68.46% of overall spend.
+- Average actual procurement lead time is 21.83 days.
+
+### Validation and Limitations
+
+- Dashboard baseline KPIs reconciled against SQL analytical results.
+- Dynamic supplier rankings, concentration calculations and YoY measures validated across selected filter scenarios.
+- Missing prior-year procurement data returns blank rather than misleading growth percentages.
+- Actual lead time represents PO creation to goods receipt posting duration, not on-time delivery performance.
+- Dataset currency is not explicitly confirmed.
+- Annual YoY KPI compares full calendar years.
+
+### Dashboard Preview
+Dashboard image reference included in the copyable content.
 
 ## Project Status
 - Data preparation and validation: Completed
