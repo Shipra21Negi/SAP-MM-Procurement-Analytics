@@ -1,211 +1,197 @@
-**SAP MM Procurement & Inventory Analytics**
+# SAP MM Procurement & Inventory Analytics
 
-## Project Overview
-
+## 1. Project Overview
 An end-to-end procurement and inventory analytics project using SAP MM–structured synthetic data, SQL Server and Power BI.
+The project demonstrates how transactional procurement and inventory data can be transformed into actionable business insights through SQL analytics, dimensional data modelling, DAX calculations and interactive dashboards.
 
-The project focuses on transforming transactional procurement data into actionable business insights to support procurement decision-making, supplier management and inventory optimisation.
+### Business Objectives
+- Analyse procurement spend, supplier concentration and purchasing trends.
+- Evaluate supplier lead times and procurement performance indicators.
+- Analyse inventory movements, material shortages and estimated financial exposure.
+- Identify material-level replenishment risks and planning discrepancies.
+- Support data-driven procurement and inventory management decisions.
 
-## Business Objectives
-- Analyse procurement spend across suppliers.
-- Identify monthly and annual spend trends.
-- Evaluate year-on-year spend changes.
-- Segment suppliers based on procurement spend.
-- Assess supplier spend concentration.
-- Analyse inventory movements and material shortages (planned).
+## 2. Tools & Technologies
+| Technology | Application |
+| SAP MM–structured data | Procurement and inventory business processes |
+| SQL Server & SSMS | Data preparation, validation and analytical queries |
+| Power Query | Data transformation and profiling |
+| Power BI | Dimensional modelling and interactive reporting |
+| DAX | Dynamic KPIs and business calculations |
+| GitHub | Version control and project documentation |
 
-## Tools and Technologies
-- SAP MM–structured datasets
-- Microsoft SQL Server
-- SQL Server Management Studio (SSMS)
-- Microsoft Power BI
-- GitHub
+## 3. Dataset & Data Architecture
+The project uses synthetic SAP MM–structured data covering purchase orders, material master records, material movements, shortage events and planning parameters.
+| Source Table | Description |
+| EKKO | Purchase order header |
+| EKPO | Purchase order item |
+| MARA | General material master |
+| MARC | Plant-specific material master |
+| MSEG | Material movement records |
+| Stockouts | Recorded material shortage events |
+| Sim_Params | Material planning and simulation parameters |
 
-## SQL Analysis Completed
-- Purchase Order Analysis
-- Supplier Spend Analysis
-- Procurement Spend Trends
-- Supplier Category Spend
-- Supplier Spend Concentration Analysis
-- Supplier Lead Time Analysis
-- Inventory and Material Movement Analysis
-- Material Shortage and Demand Fulfilment Analysis
-- Material Risk and Inventory Planning Analysis
+### Project Workflow
+SAP MM Synthetic Data → SQL Server → Data Cleaning & Validation → SQL Analytics & Reporting Views → Power Query → Dimensional Data Model → DAX Measures → Power BI Dashboards
 
-## Key Business Insights
-- Total procurement spend: 144.12 million.
-- Total purchase orders: 1,588.
-- Total suppliers: 11.
-- Top three suppliers account for 44.74% of total procurement spend.
-- Medium-spend suppliers contribute 61.24% of overall procurement spend.
-- Annual procurement spend decreased by 1.61% in 2024 and increased by 1.40% in 2025.
-- Analysed lead times across 1,588 goods receipt records.
-- Supplier V1009 has an average lead time of 31.10 days.
-- Supplier V1007, the highest-spend supplier, has an average lead time of 25.73 days.
-- No negative lead-time records were identified.
-- Analysed 41,656 material movement records across 39 material-plant combinations.
-- Identified no negative net movements over the analysis period.
-- Material 100009 recorded consumption-to-receipt ratios above 98% at both plants, warranting further shortage analysis.
-- Analysed 2,918 recorded shortage events affecting 38 of 39 material-plant combinations.
-- Identified an estimated shortfall value of 11.34 million.
-- Material 100009 accounts for 31.52% of total estimated shortfall value across both plants.
-- Identified material shortage priorities using quantity, event frequency, demand fulfilment and estimated value.
-- The top five material-plant combinations account for 57.92% of estimated shortage value.
-- Material 100009 contributes 31.52% of estimated shortage value across both plants.
-- Material 100016 at P002 has the highest positive lead time variance of 2.54 days.
-- Consolidated inventory, shortage and planning KPIs enable material-level replenishment risk assessment.
+## 4. SQL Analytics & Reporting Layer
+Developed SQL analytical queries covering:
+- Purchase order and supplier spend analysis.
+- Monthly and annual procurement trends.
+- Supplier spend segmentation and concentration.
+- Supplier lead time analysis.
+- Inventory and material movement analysis.
+- Material shortages and demand fulfilment.
+- Consolidated material risk and inventory planning analysis.
 
-## SQL Reporting Layer
-- Developed four reusable SQL reporting views to support dynamic Power BI reporting:
-- Procurement Transactions View
-- Supplier Lead Time View
-- Inventory Movement View
-- Material Shortage View
-The views retain transaction-level granularity to enable analysis across suppliers, materials, plants and time periods.
-Core reporting KPIs were reconciled against the original SQL analytical results.
+### SQL Techniques Applied
+`JOIN`, `GROUP BY`, `CASE WHEN`, `CTE`, `OVER`, `PARTITION BY`, `RANK`, `LAG`, `DATEDIFF`, `CAST`, `NULLIF`, `COALESCE` and SQL views.
 
-## Power BI Data Preparation
-- Connected Power BI Desktop to SQL Server using Import mode.
-- Imported four SQL reporting views and one material planning table.
-- Validated data types across 42 columns.
-- Performed data profiling across the entire dataset using Power Query.
-- Completed row count reconciliation between SQL Server and Power BI for all five imported tables (47,789 records).
-- Saved the initial Power BI project file locally.
-  
-## Power BI Data Modelling and Validation
-- Developed a fact constellation model with four fact tables and three shared dimension tables.
-- Created composite Material-Plant keys to establish accurate relationships across procurement, inventory and shortage data.
-- Created Supplier and Date dimensions to support dynamic filtering and time-based analysis.
+### Reusable Reporting Views
+Four transaction-level SQL views were developed to support dynamic Power BI reporting:
+| Reporting View | Records |
+| Procurement Transactions | 1,588 |
+| Supplier Lead Time | 1,588 |
+| Inventory Movement | 41,656 |
+| Material Shortage | 2,918 |
+
+## 5. Power BI Data Preparation & Modelling
+- Connected Power BI to SQL Server using Import mode.
+- Imported four reporting views and one material planning table.
+- Validated data types across 42 source columns and reconciled 47,789 imported records.
+- Developed a fact constellation schema with four fact tables and three shared dimension tables.
+- Created composite material-plant keys, supplier and calendar dimensions.
 - Configured one-to-many relationships with single-direction filtering.
-- Established active and inactive date relationships to support purchase order and goods receipt date analysis.
-- Validated the data model through comprehensive source-to-report reconciliation.
-  
-## Power BI Inventory and Material Risk Analytics
+- Implemented active and inactive date relationships for purchase order and goods receipt date analysis.
+- Created a Month Start calculated column to enable continuous monthly timelines.
 
-Developed 13 additional DAX measures to support inventory movement analysis, material shortage assessment, demand fulfilment and material planning.
+### Data Model
+![Power BI Data Model](screenshots/Power%20BI%20Data%20Model.png)
 
-### Analytical Coverage
+## 6. DAX & Business Calculations
+Developed 30 reusable DAX measures across procurement, supplier, inventory and material risk analytics.
+| Analytical Area | Measures |
+| Core and advanced procurement analytics | 13 |
+| Inventory and material risk analytics | 13 |
+| Dynamic procurement dashboard calculations | 4 |
+| **Total** | **30** |
 
-- Goods receipts, goods issues and net inventory movement
-- Material shortage quantity, events and estimated shortage value
-- Demand fulfilment and shortage percentages
-- Planned versus actual replenishment lead time
-- Lead time variance with blank-value handling
-- Baseline lead time demand
-- Consolidated material–plant risk and planning analysis
+### DAX Concepts Applied
+- Row context, filter context and measure branching.
+- Aggregation and iterator functions.
+- Dynamic supplier ranking and concentration.
+- Time intelligence and year-over-year calculations.
+- Filter modification and inactive relationship activation.
+- Variables, conditional logic and blank-value handling.
 
-### Key Findings
+**Key DAX functions:** `SUM`, `SUMX`, `AVERAGE`, `COUNTROWS`, `DISTINCTCOUNTNOBLANK`, `DIVIDE`, `CALCULATE`, `ALL`, `REMOVEFILTERS`, `TOPN`, `SAMEPERIODLASTYEAR`, `USERELATIONSHIP`, `IF`, `ISBLANK`, `MAX`, `DATE`, `FORMAT` and `VAR/RETURN`.
 
+## 7. Procurement & Supplier Analytics Dashboard
+An interactive dashboard designed to monitor procurement spend, supplier concentration, purchasing trends and lead time indicators.
+![Procurement Dashboard](screenshots/Procurement%20and%20Supplier%20Analytics%20Dashboard.png)
+
+### Dashboard Features
+- Five executive KPIs with dynamic annual YoY growth.
+- Interactive Year, Plant and Supplier slicers.
+- Monthly and annual procurement spend trends.
+- Dynamic Top 5 supplier ranking.
+- Supplier-level spend, purchase order count, spend contribution and actual lead time.
+- Conditional formatting using data bars.
+
+### Key Business Findings
 | KPI | Result |
-|---|---:|
+| Total Procurement Spend | 144.12M |
+| Total Purchase Orders | 1,588 |
+| Total Suppliers | 11 |
+| Average Actual Lead Time | 21.83 days |
+| Top 3 Supplier Spend | 64.48M |
+| Top 3 Supplier Concentration | 44.74% |
+| Top 5 Supplier Concentration | 68.46% |
+| 2025 YoY Spend Growth | +1.40% |
+
+**Business Insights**
+- Annual procurement spend remained relatively stable between 2023 and 2025.
+- Spend declined by 1.61% in 2024 before increasing by 1.40% in 2025.
+- Medium-spend suppliers contribute approximately 61.24% of overall procurement spend.
+- Supplier V1007 represents the highest procurement spend, with an average actual lead time of 25.73 days.
+- Supplier concentration highlights potential dependency requiring further sourcing and risk assessment.
+
+## 8. Inventory & Material Risk Dashboard
+An interactive dashboard designed to assess inventory movement, shortage exposure and material-level replenishment risks.
+![Inventory and Material Risk Dashboard](screenshots/Inventory%20and%20Material%20Risk%20Dashboard.png)
+
+### Dashboard Features
+- Five executive inventory and shortage KPIs.
+- Interactive Year, Plant and Material slicers.
+- Monthly goods receipt and goods issue trends.
+- Annual estimated shortage value comparison.
+- Dynamic Top 5 material-plant combinations by shortage value.
+- Detailed material risk table with planned versus actual lead times.
+- Data bars and rule-based conditional formatting.
+
+### Key Business Findings
+| KPI | Result |
 | Total Goods Receipt Quantity | 1,496,015 |
 | Total Goods Issue Quantity | 1,328,997 |
 | Net Inventory Movement | 167,018 |
 | Total Shortfall Quantity | 99,173 |
 | Total Shortage Events | 2,918 |
-| Estimated Shortage Value | 11,339,095.75 |
-| Demand Fulfilment during Shortage Events | 4.98% |
-| Unfulfilled Demand during Shortage Events | 95.02% |
+| Estimated Shortage Value | 11.34M |
+| Shortage Event Fulfilment | 4.98% |
+| Affected Material-Plant Combinations | 38 of 39 |
 
-Material 100009 accounts for approximately 31.52% of the total estimated shortage value across both plants, making it a priority for further material planning and replenishment investigation.
+**Business Insights**
+- Estimated shortage exposure declined from 5.29M in 2023 to 1.95M in 2024 before increasing to 4.10M in 2025.
+- Material 100009 accounts for approximately 31.52% of total estimated shortage exposure across both plants.
+- The five highest-exposure material-plant combinations account for approximately 57.92% of total estimated shortage value.
+- Positive aggregate net inventory movement alongside recorded shortages highlights the importance of material-level availability and replenishment timing.
+- Planned versus actual lead time comparisons identify planning discrepancies requiring further investigation.
 
-Positive aggregate net inventory movement alongside recorded shortages highlights the importance of replenishment timing and material availability.
-
-### DAX Concepts Applied
-
-SUM, COUNTROWS, DIVIDE, AVERAGE, SUMX, IF, ISBLANK, BLANK, row context, filter context and measure branching.
-
-### Validation and Analytical Limitations
-
-- Reconciled inventory movement and shortage KPIs against SQL results.
-- Validated selected material–plant lead time and planning calculations.
-- Shortage value represents estimated exposure rather than actual financial loss.
-- Demand fulfilment metrics cover recorded shortage events only.
-- Lead time demand excludes safety stock and uses static baseline parameters.
-- Aggregate material quantities require consideration of units of measure.
-
-### Project Status
-
-SQL analytics, Power BI data modelling and all 26 core and advanced DAX measures have been implemented. Dashboard development and final project validation are the next milestones.
-
-### Core Procurement KPIs
-- Total procurement spend
-- Total purchase order count
-- Total supplier count
-- Average purchase order value
-- Average purchase orders per supplier
-- Average actual supplier lead time
-
-### Advanced Procurement Analytics
-- Dynamic supplier spend contribution
-- Previous year spend and year-over-year growth
-- Top 3 supplier spend and concentration analysis
-- Lead time analysis using purchase order and goods receipt dates
-- Dynamic calculations using filter context and measure branching
-
-### Key Findings
-- Total procurement spend: 144.12 million
-- Total purchase orders: 1,588
-- Total suppliers: 11
-- Top 3 supplier spend: 64.48 million
-- Top 3 supplier concentration: 44.74%
-- Average actual lead time: 21.83 days
-- Average lead time for goods receipts recorded in 2026: 25.42 days
-
-### DAX Functions Applied
-`SUM`, `AVERAGE`, `DISTINCTCOUNTNOBLANK`, `DIVIDE`, `CALCULATE`, `ALL`, `REMOVEFILTERS`, `SAMEPERIODLASTYEAR`, `IF`, `ISBLANK`, `BLANK`, `TOPN`, `SUMX`, `USERELATIONSHIP`.
-
-The measures support dynamic analysis across year, plant and supplier filters, according to their defined business logic.
-
-## Validation Results
-| Validation Check | Result | 
+## 9. Data Validation & Quality Assurance
+| Validation Check | Result |
+| SQL-to-Power BI row count reconciliation | Passed |
 | Relationship key coverage | 11/11 passed |
-| Filter behaviour | 12/12 passed |
-| Monetary precision | 3/3 passed |
+| Data model filter behaviour | 12/12 passed |
+| Monetary precision checks | 3/3 passed |
 | SQL-to-Power BI KPI reconciliation | 8/8 passed |
+| Procurement dashboard baseline and selected dynamic filter tests | Passed |
+| Inventory dashboard focused filter scenarios | 3/3 passed |
 
-## Power BI – Procurement and Supplier Analytics Dashboard
+Validation included source-to-report reconciliation, relationship integrity, dynamic rankings, time-based calculations and material-plant filtering.
 
-Developed an interactive procurement dashboard using SQL reporting views, a dimensional data model and reusable DAX measures.
+## 10. Analytical Limitations
+- The project uses synthetic data rather than live SAP ERP transactions.
+- Actual lead time represents the duration from PO creation to goods receipt posting, not on-time delivery performance.
+- Net inventory movement does not represent closing stock because opening inventory balances are unavailable.
+- Estimated shortage value represents financial exposure rather than confirmed financial loss.
+- Demand fulfilment metrics cover recorded shortage events only.
+- Planning parameters are static and lead time demand excludes safety stock.
+- Aggregated material quantities require consideration of units of measure.
+- Currency denomination has not been independently confirmed.
+- Annual YoY procurement growth compares full calendar years.
 
-### Dashboard Features
+## 11. Repository Structure
+| Folder | Contents |
+| `Scripts/` | SQL analytical queries and reporting views |
+| `powerbi/` | DAX measures, calculated columns and model validation scripts |
+| `screenshots/` | Power BI data model and dashboard previews |
+| `README.md` | Project overview, methodology and business findings |
 
-- Five executive KPIs: Total Spend, PO Count, Supplier Count, Annual YoY Spend Growth and Top 3 Supplier Spend Share.
-- Dynamic annual YoY calculation and comparison title.
-- Interactive Year, Plant and Supplier slicers.
-- Monthly procurement spend trends and annual spend comparison.
-- Dynamic Top 5 supplier ranking by spend.
-- Supplier performance table with spend, PO count, spend contribution and average actual lead time.
-- Conditional formatting using data bars.
+## 12. Project Status
+- Data preparation and validation — Completed
+- SQL procurement and inventory analytics — Completed
+- SQL reporting views — Completed
+- Power BI dimensional data modelling — Completed
+- DAX measures and calculated columns — Completed
+- Procurement and Supplier Dashboard — Completed
+- Inventory and Material Risk Dashboard — Completed
+- Final project quality review and portfolio documentation — In progress
 
-### Key Business Findings
+## 13. Dataset Attribution
+Synthetic SAP MM–structured dataset.
+Original dataset source attribution and licence verification are pending final review.
 
-- Total procurement spend: 144.12M across 1,588 purchase orders and 11 suppliers.
-- Annual spend remained relatively stable between 2023 and 2025.
-- Procurement spend increased by 1.40% in 2025 following a 1.61% decline in 2024.
-- The top three suppliers account for 44.74% of overall spend.
-- The top five suppliers account for 68.46% of overall spend.
-- Average actual procurement lead time is 21.83 days.
-
-### Validation and Limitations
-
-- Dashboard baseline KPIs reconciled against SQL analytical results.
-- Dynamic supplier rankings, concentration calculations and YoY measures validated across selected filter scenarios.
-- Missing prior-year procurement data returns blank rather than misleading growth percentages.
-- Actual lead time represents PO creation to goods receipt posting duration, not on-time delivery performance.
-- Dataset currency is not explicitly confirmed.
-- Annual YoY KPI compares full calendar years.
-
-### Dashboard Preview
-Dashboard image reference included in the copyable content.
-
-## Project Status
-- Data preparation and validation: Completed
-- SQL procurement and inventory analysis: Completed
-- SQL reporting views: Completed
-- Power BI data modelling: Next stage
-- DAX measures and dashboard development: Planned
-
-## Dataset
-Synthetic SAP MM–structured data covering procurement transactions, material master records, inventory movements and material shortages.
-Dataset source attribution and licence verification are pending.
+## Author
+**Shipra Negi**
+Procurement & Supply Chain Professional | 17+ Years of Industry Experience | SAP MM | SQL | Power BI | CPP | Lean Six Sigma Green Belt
+This portfolio project combines procurement domain expertise with SQL-based analytics, dimensional data modelling and business intelligence to support data-driven supply chain decision-making.
